@@ -5,14 +5,20 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean package'
+                sh 'mvn clean compile'
             }
         }
-}
+
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+    }
+
     post {
-        success{
-		archiveArtifacts artifacts: 'target/*.jar',
-			fingerprint: true
+        always {
+            junit 'target/surefire-reports/*.xml'
         }
     }
 }
